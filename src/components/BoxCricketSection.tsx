@@ -86,8 +86,8 @@ export const BoxCricketSection = memo(function BoxCricketSection() {
         <m.div
           initial={{ opacity: 0, y: 18 }}
           whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, amount: 0.2 }}
-          transition={{ duration: 0.4, ease: [0.16, 1, 0.3, 1] }}
+          viewport={{ once: true, amount: 0.12 }}
+          transition={{ duration: 0.75, ease: [0.22, 1, 0.36, 1] }}
           className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-10 sm:mb-12"
         >
           <div className="max-w-3xl">
@@ -108,19 +108,20 @@ export const BoxCricketSection = memo(function BoxCricketSection() {
           <m.div
             initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, amount: 0.15 }}
-            transition={{ duration: 0.45, ease: [0.16, 1, 0.3, 1] }}
-            className="lg:col-span-8 relative rounded-xl overflow-hidden border border-white/10 bg-[#14151A] group"
+            viewport={{ once: true, amount: 0.12 }}
+            transition={{ duration: 0.8, ease: [0.22, 1, 0.36, 1] }}
+            className="lg:col-span-8"
           >
-            <div className="aspect-[4/3] sm:aspect-[16/9]">
-              <MediaFrame
-                src={VENUE_IMAGES.realCricketNightAerial}
-                alt="Real elevated night photograph of Shivaya 360-degree circular artificial turf box cricket arena"
-                className="w-full h-full"
-                sizes="(max-width: 1024px) 100vw, 66vw"
-                imgClassName="transition-transform duration-500 ease-out group-hover:scale-105"
-              />
-            </div>
+            <div className="relative h-full rounded-xl overflow-hidden border border-white/10 bg-[#14151A] group card-luxury-lift">
+              <div className="aspect-[4/3] sm:aspect-[16/9]">
+                <MediaFrame
+                  src={VENUE_IMAGES.realCricketNightAerial}
+                  alt="Real elevated night photograph of Shivaya 360-degree circular artificial turf box cricket arena"
+                  className="w-full h-full"
+                  sizes="(max-width: 1024px) 100vw, 66vw"
+                  imgClassName="transition-transform duration-500 ease-out group-hover:scale-[1.03]"
+                />
+              </div>
             <div className="absolute inset-0 bg-gradient-to-t from-[#09090B]/92 via-[#09090B]/20 to-transparent pointer-events-none" />
             <div className="absolute bottom-0 inset-x-0 p-4 sm:p-8 flex flex-col sm:flex-row sm:items-end justify-between gap-1.5 sm:gap-4">
               <div className="min-w-0">
@@ -135,29 +136,31 @@ export const BoxCricketSection = memo(function BoxCricketSection() {
                 {t.cricket.bannerBadge}
               </span>
             </div>
+            </div>
           </m.div>
 
           <m.div
             initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, amount: 0.15 }}
-            transition={{ duration: 0.45, delay: 0.06, ease: [0.16, 1, 0.3, 1] }}
-            className="lg:col-span-4 flex flex-col justify-between rounded-xl border border-white/10 bg-[#14151A] overflow-hidden"
+            viewport={{ once: true, amount: 0.12 }}
+            transition={{ duration: 0.8, delay: 0.1, ease: [0.22, 1, 0.36, 1] }}
+            className="lg:col-span-4"
           >
-            <div className="aspect-[16/10] lg:aspect-[4/3] overflow-hidden">
-              <div
-                className="w-full h-full animate-float-card"
-                style={{ animationDelay: '-1.2s' }}
-              >
-                <MediaFrame
-                  src={VENUE_IMAGES.realCricketDayWide}
-                  alt="Real daytime photograph of the green turf and red center pitch at Shivaya 360 Box Cricket"
-                  className="w-full h-full"
-                  sizes="(max-width: 1024px) 100vw, 33vw"
-                  imgClassName="transition-transform duration-500 ease-out hover:scale-105"
-                />
+            <div className="h-full flex flex-col justify-between rounded-xl border border-white/10 bg-[#14151A] overflow-hidden card-luxury-lift">
+              <div className="aspect-[16/10] lg:aspect-[4/3] overflow-hidden">
+                <div
+                  className="w-full h-full animate-float-card"
+                  style={{ animationDelay: '-1.2s' }}
+                >
+                  <MediaFrame
+                    src={VENUE_IMAGES.realCricketDayWide}
+                    alt="Real daytime photograph of the green turf and red center pitch at Shivaya 360 Box Cricket"
+                    className="w-full h-full"
+                    sizes="(max-width: 1024px) 100vw, 33vw"
+                    imgClassName="transition-transform duration-500 ease-out hover:scale-[1.03]"
+                  />
+                </div>
               </div>
-            </div>
             <div className="p-6 sm:p-8 flex-1 flex flex-col justify-between">
               <div>
                 <h3 className="font-display text-2xl font-bold text-[#FAFAFA]">
@@ -185,12 +188,17 @@ export const BoxCricketSection = memo(function BoxCricketSection() {
                 </div>
               </div>
             </div>
+            </div>
           </m.div>
         </div>
 
         {/* Dedicated Cricket Booking Request Interface */}
-        <div
+        <m.div
           id="cricket-booking"
+          initial={{ opacity: 0, y: 20 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, amount: 0.1 }}
+          transition={{ duration: 0.85, ease: [0.22, 1, 0.36, 1] }}
           className="scroll-mt-24 rounded-xl border border-white/10 bg-[#14151A] p-6 sm:p-8 lg:p-12"
         >
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-start">
@@ -484,7 +492,7 @@ export const BoxCricketSection = memo(function BoxCricketSection() {
               )}
             </div>
           </div>
-        </div>
+        </m.div>
       </div>
     </section>
   );

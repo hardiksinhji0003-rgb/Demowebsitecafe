@@ -69,7 +69,8 @@
     }
     .animate-float-hero,
     .animate-float-card,
-    .animate-float-card-alt {
+    .animate-float-card-alt,
+    .card-luxury-lift {
       animation: none !important;
       transform: none !important;
     }
@@ -151,6 +152,46 @@
 /* Subtle 3D perspective utility */
 .perspective-1000 {
   perspective: 1000px;
+}
+
+/* Premium Hover Lift (6-10px) & Soft Metallic Glow with Touch Support */
+.card-luxury-lift {
+  transition:
+    transform 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+    background-color 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: transform;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .card-luxury-lift:hover {
+    transform: translate3d(0, -8px, 0);
+    border-color: rgba(212, 175, 55, 0.36);
+    background-color: #171820;
+    box-shadow:
+      0 20px 40px -16px rgba(0, 0, 0, 0.78),
+      0 0 24px -8px rgba(212, 175, 55, 0.14);
+  }
+}
+
+@media (hover: none), (pointer: coarse) {
+  .card-luxury-lift {
+    transition:
+      transform 0.22s ease-out,
+      box-shadow 0.22s ease-out,
+      border-color 0.22s ease-out,
+      background-color 0.22s ease-out;
+  }
+
+  .card-luxury-lift:active {
+    transform: translate3d(0, -3px, 0) scale(0.994);
+    border-color: rgba(212, 175, 55, 0.4);
+    background-color: #171820;
+    box-shadow:
+      0 12px 26px -12px rgba(0, 0, 0, 0.7),
+      0 0 18px -6px rgba(212, 175, 55, 0.14);
+  }
 }
 
 /* Skip off-screen layout & rasterization cost while keeping anchors instantly reachable */

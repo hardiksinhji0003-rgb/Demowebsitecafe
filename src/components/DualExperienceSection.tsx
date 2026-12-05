@@ -76,10 +76,10 @@ export const DualExperienceSection = memo(function DualExperienceSection() {
       <div className="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-10">
         {/* Section Header */}
         <m.div
-          initial={{ opacity: 0, y: 16 }}
+          initial={{ opacity: 0, y: 18 }}
           whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, amount: 0.15 }}
-          transition={{ duration: 0.4, ease: [0.16, 1, 0.3, 1] }}
+          viewport={{ once: true, amount: 0.12 }}
+          transition={{ duration: 0.75, ease: [0.22, 1, 0.36, 1] }}
           className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-10 sm:mb-12 lg:mb-16"
         >
           <div className="max-w-2xl">
@@ -99,25 +99,26 @@ export const DualExperienceSection = memo(function DualExperienceSection() {
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 lg:gap-8 items-stretch">
           {/* SECTION A: 360° BOX CRICKET */}
           <m.article
-            initial={{ opacity: 0, y: 18 }}
+            initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, amount: 0.15 }}
-            transition={{ duration: 0.45, ease: [0.16, 1, 0.3, 1] }}
+            viewport={{ once: true, amount: 0.12 }}
+            transition={{ duration: 0.8, ease: [0.22, 1, 0.36, 1] }}
             className="h-full"
           >
-            <InteractiveDepthCard className="group relative flex flex-col justify-between rounded-xl overflow-hidden border border-white/10 bg-[#14151A]">
-              <div className="relative aspect-[16/10] w-full overflow-hidden">
-                <div className="w-full h-full animate-float-card">
-                  <MediaFrame
-                    src={VENUE_IMAGES.realCricketNightMatch}
-                    alt="Real night match gameplay on artificial turf under floodlights at Shivaya 360 Box Cricket"
-                    className="w-full h-full"
-                    sizes="(max-width: 1024px) 100vw, 50vw"
-                    imgClassName="transition-transform duration-500 ease-out group-hover:scale-105"
-                  />
+            <div className="h-full rounded-xl overflow-hidden border border-white/10 bg-[#14151A] card-luxury-lift">
+              <InteractiveDepthCard className="group relative flex flex-col justify-between h-full">
+                <div className="relative aspect-[16/10] w-full overflow-hidden">
+                  <div className="w-full h-full animate-float-card">
+                    <MediaFrame
+                      src={VENUE_IMAGES.realCricketNightMatch}
+                      alt="Real night match gameplay on artificial turf under floodlights at Shivaya 360 Box Cricket"
+                      className="w-full h-full"
+                      sizes="(max-width: 1024px) 100vw, 50vw"
+                      imgClassName="transition-transform duration-500 ease-out group-hover:scale-[1.03]"
+                    />
+                  </div>
+                  <div className="absolute inset-0 bg-gradient-to-t from-[#14151A] via-[#14151A]/30 to-transparent" />
                 </div>
-                <div className="absolute inset-0 bg-gradient-to-t from-[#14151A] via-[#14151A]/30 to-transparent" />
-              </div>
 
               <div className="flex-1 p-6 sm:p-8 lg:p-10 flex flex-col justify-between">
                 <div>
@@ -151,33 +152,35 @@ export const DualExperienceSection = memo(function DualExperienceSection() {
                   </a>
                 </div>
               </div>
-            </InteractiveDepthCard>
+              </InteractiveDepthCard>
+            </div>
           </m.article>
 
           {/* SECTION B: SHIVAYA CAFE */}
           <m.article
-            initial={{ opacity: 0, y: 18 }}
+            initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, amount: 0.15 }}
-            transition={{ duration: 0.45, delay: 0.06, ease: [0.16, 1, 0.3, 1] }}
+            viewport={{ once: true, amount: 0.12 }}
+            transition={{ duration: 0.8, delay: 0.1, ease: [0.22, 1, 0.36, 1] }}
             className="h-full"
           >
-            <InteractiveDepthCard className="group relative flex flex-col justify-between rounded-xl overflow-hidden border border-white/10 bg-[#14151A]">
-              <div className="relative aspect-[16/10] w-full overflow-hidden">
-                <div
-                  className="w-full h-full animate-float-card-alt"
-                  style={{ animationDelay: '-1.8s' }}
-                >
-                  <MediaFrame
-                    src={VENUE_IMAGES.foodArtisanPizza}
-                    alt="Stone-baked cheese pizza served on dark slate at Shivaya Cafe"
-                    className="w-full h-full"
-                    sizes="(max-width: 1024px) 100vw, 50vw"
-                    imgClassName="transition-transform duration-500 ease-out group-hover:scale-105"
-                  />
+            <div className="h-full rounded-xl overflow-hidden border border-white/10 bg-[#14151A] card-luxury-lift">
+              <InteractiveDepthCard className="group relative flex flex-col justify-between h-full">
+                <div className="relative aspect-[16/10] w-full overflow-hidden">
+                  <div
+                    className="w-full h-full animate-float-card-alt"
+                    style={{ animationDelay: '-1.8s' }}
+                  >
+                    <MediaFrame
+                      src={VENUE_IMAGES.foodArtisanPizza}
+                      alt="Stone-baked cheese pizza served on dark slate at Shivaya Cafe"
+                      className="w-full h-full"
+                      sizes="(max-width: 1024px) 100vw, 50vw"
+                      imgClassName="transition-transform duration-500 ease-out group-hover:scale-[1.03]"
+                    />
+                  </div>
+                  <div className="absolute inset-0 bg-gradient-to-t from-[#14151A] via-[#14151A]/30 to-transparent" />
                 </div>
-                <div className="absolute inset-0 bg-gradient-to-t from-[#14151A] via-[#14151A]/30 to-transparent" />
-              </div>
 
               <div className="flex-1 p-6 sm:p-8 lg:p-10 flex flex-col justify-between">
                 <div>
@@ -210,8 +213,9 @@ export const DualExperienceSection = memo(function DualExperienceSection() {
                     <ArrowRight className="w-4 h-4 shrink-0" aria-hidden="true" />
                   </a>
                 </div>
-              </div>
-            </InteractiveDepthCard>
+                </div>
+              </InteractiveDepthCard>
+            </div>
           </m.article>
         </div>
       </div>

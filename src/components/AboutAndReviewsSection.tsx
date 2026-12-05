@@ -14,13 +14,13 @@ export const AboutSection = memo(function AboutSection() {
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 sm:gap-10 lg:gap-12 items-stretch">
           {/* Left Split: Dual Photography Grid */}
           <m.div
-            initial={{ opacity: 0, y: 18 }}
+            initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, amount: 0.2 }}
-            transition={{ duration: 0.45, ease: [0.16, 1, 0.3, 1] }}
+            viewport={{ once: true, amount: 0.12 }}
+            transition={{ duration: 0.8, ease: [0.22, 1, 0.36, 1] }}
             className="lg:col-span-6 grid grid-cols-1 sm:grid-cols-2 gap-4 items-stretch"
           >
-            <div className="rounded-xl overflow-hidden border border-white/10 bg-[#14151A] aspect-[4/3] lg:aspect-auto lg:min-h-[340px]">
+            <div className="rounded-xl overflow-hidden border border-white/10 bg-[#14151A] aspect-[4/3] lg:aspect-auto lg:min-h-[340px] card-luxury-lift">
               <div
                 className="w-full h-full animate-float-card"
                 style={{ animationDelay: '-0.7s' }}
@@ -30,11 +30,11 @@ export const AboutSection = memo(function AboutSection() {
                   alt="Real daytime photograph showing the cricket pitch and yellow stumps alongside the cafe lounge"
                   className="w-full h-full"
                   sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 25vw"
-                  imgClassName="transition-transform duration-500 hover:scale-105"
+                  imgClassName="transition-transform duration-500 hover:scale-[1.03]"
                 />
               </div>
             </div>
-            <div className="rounded-xl overflow-hidden border border-white/10 bg-[#14151A] aspect-[4/3] lg:aspect-auto lg:min-h-[340px]">
+            <div className="rounded-xl overflow-hidden border border-white/10 bg-[#14151A] aspect-[4/3] lg:aspect-auto lg:min-h-[340px] card-luxury-lift">
               <div
                 className="w-full h-full animate-float-card-alt"
                 style={{ animationDelay: '-2.4s' }}
@@ -44,7 +44,7 @@ export const AboutSection = memo(function AboutSection() {
                   alt="Real indoor cafe seating area with yellow chairs, warm ring lighting, and freshly brewed beverage"
                   className="w-full h-full"
                   sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 25vw"
-                  imgClassName="transition-transform duration-500 hover:scale-105"
+                  imgClassName="transition-transform duration-500 hover:scale-[1.03]"
                 />
               </div>
             </div>
@@ -52,10 +52,10 @@ export const AboutSection = memo(function AboutSection() {
 
           {/* Right Split: Brand Story */}
           <m.div
-            initial={{ opacity: 0, y: 18 }}
+            initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, amount: 0.2 }}
-            transition={{ duration: 0.45, delay: 0.08, ease: [0.16, 1, 0.3, 1] }}
+            viewport={{ once: true, amount: 0.12 }}
+            transition={{ duration: 0.8, delay: 0.1, ease: [0.22, 1, 0.36, 1] }}
             className="lg:col-span-6 flex flex-col justify-center"
           >
             <p className="text-xs font-semibold tracking-[0.2em] uppercase text-[#FACC15]">
@@ -122,12 +122,13 @@ export const ReviewsSection = memo(function ReviewsSection() {
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-stretch">
           {/* Verified Google Rating Hero Card */}
           <m.div
-            initial={{ opacity: 0, y: 18 }}
+            initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, amount: 0.2 }}
-            transition={{ duration: 0.45, ease: [0.16, 1, 0.3, 1] }}
-            className="lg:col-span-5 rounded-xl border border-[#D4AF37]/30 bg-[#14151A] p-7 sm:p-10 flex flex-col justify-between"
+            viewport={{ once: true, amount: 0.12 }}
+            transition={{ duration: 0.8, ease: [0.22, 1, 0.36, 1] }}
+            className="lg:col-span-5"
           >
+            <div className="h-full rounded-xl border border-[#D4AF37]/30 bg-[#14151A] p-7 sm:p-10 flex flex-col justify-between card-luxury-lift">
             <div>
               <p className="text-xs font-semibold tracking-[0.2em] uppercase text-[#FACC15]">
                 {t.reviews.kicker}
@@ -178,17 +179,18 @@ export const ReviewsSection = memo(function ReviewsSection() {
                 <ArrowUpRight className="w-4 h-4 shrink-0" aria-hidden="true" />
               </a>
             </div>
+            </div>
           </m.div>
 
           {/* Verified Profile Summary Cards */}
           <m.div
-            initial={{ opacity: 0, y: 18 }}
+            initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, amount: 0.2 }}
-            transition={{ duration: 0.45, delay: 0.08, ease: [0.16, 1, 0.3, 1] }}
+            viewport={{ once: true, amount: 0.12 }}
+            transition={{ duration: 0.8, delay: 0.1, ease: [0.22, 1, 0.36, 1] }}
             className="lg:col-span-7 grid grid-cols-1 sm:grid-cols-2 gap-6"
           >
-            <div className="rounded-xl border border-white/10 bg-[#14151A] p-6 sm:p-7 flex flex-col justify-between">
+            <div className="rounded-xl border border-white/10 bg-[#14151A] p-6 sm:p-7 flex flex-col justify-between card-luxury-lift">
               <div>
                 <div className="text-xs font-medium text-[#FACC15]">
                   {t.reviews.card1Kicker}
@@ -205,7 +207,7 @@ export const ReviewsSection = memo(function ReviewsSection() {
               </div>
             </div>
 
-            <div className="rounded-xl border border-white/10 bg-[#14151A] p-6 sm:p-7 flex flex-col justify-between">
+            <div className="rounded-xl border border-white/10 bg-[#14151A] p-6 sm:p-7 flex flex-col justify-between card-luxury-lift">
               <div>
                 <div className="text-xs font-medium text-[#D4AF37]">
                   {t.reviews.card2Kicker}
@@ -222,7 +224,7 @@ export const ReviewsSection = memo(function ReviewsSection() {
               </div>
             </div>
 
-            <div className="sm:col-span-2 rounded-xl border border-white/10 bg-[#14151A] p-6 sm:p-7 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+            <div className="sm:col-span-2 rounded-xl border border-white/10 bg-[#14151A] p-6 sm:p-7 flex flex-col sm:flex-row sm:items-center justify-between gap-4 card-luxury-lift">
               <div>
                 <div className="text-sm font-semibold text-[#FAFAFA]">
                   {t.reviews.exploreTitle}

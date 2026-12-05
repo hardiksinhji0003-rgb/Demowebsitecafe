@@ -59,22 +59,22 @@ export const GalleriesSection = memo(function GalleriesSection() {
         {/* Cafe Dining Atmosphere Spotlight */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-stretch mb-20">
           <m.div
-            initial={{ opacity: 0, y: 18 }}
+            initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, amount: 0.2 }}
-            transition={{ duration: 0.4, ease: [0.16, 1, 0.3, 1] }}
+            viewport={{ once: true, amount: 0.12 }}
+            transition={{ duration: 0.8, ease: [0.22, 1, 0.36, 1] }}
             className="lg:col-span-7 grid grid-cols-1 sm:grid-cols-2 gap-4"
           >
-            <div className="sm:col-span-2 rounded-xl overflow-hidden border border-white/10 bg-[#14151A] aspect-[16/9]">
+            <div className="sm:col-span-2 rounded-xl overflow-hidden border border-white/10 bg-[#14151A] aspect-[16/9] card-luxury-lift">
               <MediaFrame
                 src={VENUE_IMAGES.realCafeTerraceTwo}
                 alt="Real evening view of Shivaya Cafe rooftop terrace seating with warm pendant lamps and woven yellow chairs"
                 className="w-full h-full"
                 sizes="(max-width: 1024px) 100vw, 58vw"
-                imgClassName="transition-transform duration-500 hover:scale-105"
+                imgClassName="transition-transform duration-500 hover:scale-[1.03]"
               />
             </div>
-            <div className="rounded-xl overflow-hidden border border-white/10 bg-[#14151A] aspect-[4/3]">
+            <div className="rounded-xl overflow-hidden border border-white/10 bg-[#14151A] aspect-[4/3] card-luxury-lift">
               <div
                 className="w-full h-full animate-float-card"
                 style={{ animationDelay: '-0.5s' }}
@@ -84,11 +84,11 @@ export const GalleriesSection = memo(function GalleriesSection() {
                   alt="Real open-air terrace cafe lounge with wooden tables and golden lighting"
                   className="w-full h-full"
                   sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 29vw"
-                  imgClassName="transition-transform duration-500 hover:scale-105"
+                  imgClassName="transition-transform duration-500 hover:scale-[1.03]"
                 />
               </div>
             </div>
-            <div className="rounded-xl overflow-hidden border border-white/10 bg-[#14151A] aspect-[4/3]">
+            <div className="rounded-xl overflow-hidden border border-white/10 bg-[#14151A] aspect-[4/3] card-luxury-lift">
               <div
                 className="w-full h-full animate-float-card-alt"
                 style={{ animationDelay: '-2.1s' }}
@@ -98,19 +98,20 @@ export const GalleriesSection = memo(function GalleriesSection() {
                   alt="Freshly brewed coffee cup held in front of the cafe espresso counter"
                   className="w-full h-full"
                   sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 29vw"
-                  imgClassName="transition-transform duration-500 hover:scale-105"
+                  imgClassName="transition-transform duration-500 hover:scale-[1.03]"
                 />
               </div>
             </div>
           </m.div>
 
           <m.div
-            initial={{ opacity: 0, y: 18 }}
+            initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, amount: 0.2 }}
-            transition={{ duration: 0.4, delay: 0.06, ease: [0.16, 1, 0.3, 1] }}
-            className="lg:col-span-5 rounded-xl border border-white/10 bg-[#14151A] p-7 sm:p-10 flex flex-col justify-between"
+            viewport={{ once: true, amount: 0.12 }}
+            transition={{ duration: 0.8, delay: 0.1, ease: [0.22, 1, 0.36, 1] }}
+            className="lg:col-span-5"
           >
+            <div className="h-full rounded-xl border border-white/10 bg-[#14151A] p-7 sm:p-10 flex flex-col justify-between card-luxury-lift">
             <div>
               <p className="text-xs font-semibold tracking-[0.2em] uppercase text-[#D4AF37]">
                 {t.cafeAndGallery.cafeKicker}
@@ -158,12 +159,19 @@ export const GalleriesSection = memo(function GalleriesSection() {
                 </span>
               </div>
             </div>
+            </div>
           </m.div>
         </div>
 
         {/* Dual Venue, Cafe & Food Photography Gallery */}
         <div id="gallery" className="scroll-mt-24">
-          <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-10">
+          <m.div
+            initial={{ opacity: 0, y: 18 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, amount: 0.12 }}
+            transition={{ duration: 0.75, ease: [0.22, 1, 0.36, 1] }}
+            className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-10"
+          >
             <div>
               <p className="text-xs font-semibold tracking-[0.2em] uppercase text-[#FACC15]">
                 {t.cafeAndGallery.galleryKicker}
@@ -212,7 +220,7 @@ export const GalleriesSection = memo(function GalleriesSection() {
                 );
               })}
             </div>
-          </div>
+          </m.div>
 
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
             {filteredItems.map((item, idx) => {
@@ -226,47 +234,53 @@ export const GalleriesSection = memo(function GalleriesSection() {
                   key={item.id}
                   type="button"
                   onClick={() => setActiveIndex(idx)}
-                  initial={{ opacity: 0, y: 14 }}
+                  initial={{ opacity: 0, y: 18 }}
                   whileInView={{ opacity: 1, y: 0 }}
                   viewport={{ once: true, amount: 0.08 }}
-                  transition={{ duration: 0.35, ease: [0.16, 1, 0.3, 1] }}
-                  className={`group relative text-left rounded-xl overflow-hidden border border-white/10 bg-[#14151A] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#FACC15] cursor-pointer ${
+                  transition={{
+                    duration: 0.65,
+                    delay: Math.min((idx % 3) * 0.07, 0.14),
+                    ease: [0.22, 1, 0.36, 1],
+                  }}
+                  className={`group text-left focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#FACC15] cursor-pointer ${
                     item.aspect === 'wide' ? 'md:col-span-2 lg:col-span-2' : ''
                   }`}
                 >
-                  <div
-                    className={
-                      item.aspect === 'wide' ? 'aspect-[16/9]' : 'aspect-[4/3]'
-                    }
-                  >
-                    <MediaFrame
-                      src={item.image}
-                      alt={item.alt}
-                      fit={item.fit ?? 'cover'}
-                      rotatedCcw={item.rotatedCcw}
-                      sizes={
-                        item.aspect === 'wide'
-                          ? '(max-width: 768px) 100vw, 66vw'
-                          : '(max-width: 768px) 100vw, (max-width: 1024px) 50vw, 33vw'
+                  <div className="relative h-full rounded-xl overflow-hidden border border-white/10 bg-[#14151A] card-luxury-lift">
+                    <div
+                      className={
+                        item.aspect === 'wide' ? 'aspect-[16/9]' : 'aspect-[4/3]'
                       }
-                      className="w-full h-full"
-                      imgClassName={
-                        item.rotatedCcw
-                          ? ''
-                          : 'transition-transform duration-500 ease-out group-hover:scale-105'
-                      }
-                    />
-                  </div>
-                  <div className="absolute inset-0 bg-gradient-to-t from-[#09090B]/92 via-[#09090B]/20 to-transparent pointer-events-none" />
-                  <div className="absolute top-3 right-3 sm:top-4 sm:right-4 w-9 h-9 rounded-md bg-[#09090B]/75 border border-white/15 flex items-center justify-center text-zinc-200 opacity-85 sm:opacity-0 sm:group-hover:opacity-100 transition-opacity">
-                    <Expand className="w-4 h-4" aria-hidden="true" />
-                  </div>
-                  <div className="absolute bottom-0 inset-x-0 p-5 sm:p-6">
-                    <div className="text-xs text-[#FACC15] font-medium">
-                      {itemText.subtitle}
+                    >
+                      <MediaFrame
+                        src={item.image}
+                        alt={item.alt}
+                        fit={item.fit ?? 'cover'}
+                        rotatedCcw={item.rotatedCcw}
+                        sizes={
+                          item.aspect === 'wide'
+                            ? '(max-width: 768px) 100vw, 66vw'
+                            : '(max-width: 768px) 100vw, (max-width: 1024px) 50vw, 33vw'
+                        }
+                        className="w-full h-full"
+                        imgClassName={
+                          item.rotatedCcw
+                            ? ''
+                            : 'transition-transform duration-500 ease-out group-hover:scale-[1.03]'
+                        }
+                      />
                     </div>
-                    <div className="mt-1 font-display text-2xl font-bold text-[#FAFAFA]">
-                      {itemText.title}
+                    <div className="absolute inset-0 bg-gradient-to-t from-[#09090B]/92 via-[#09090B]/20 to-transparent pointer-events-none" />
+                    <div className="absolute top-3 right-3 sm:top-4 sm:right-4 w-9 h-9 rounded-md bg-[#09090B]/75 border border-white/15 flex items-center justify-center text-zinc-200 opacity-85 sm:opacity-0 sm:group-hover:opacity-100 transition-opacity">
+                      <Expand className="w-4 h-4" aria-hidden="true" />
+                    </div>
+                    <div className="absolute bottom-0 inset-x-0 p-5 sm:p-6">
+                      <div className="text-xs text-[#FACC15] font-medium">
+                        {itemText.subtitle}
+                      </div>
+                      <div className="mt-1 font-display text-2xl font-bold text-[#FAFAFA]">
+                        {itemText.title}
+                      </div>
                     </div>
                   </div>
                 </m.button>

@@ -49,8 +49,8 @@ export const ContactFooterSection = memo(function ContactFooterSection() {
           <m.div
             initial={{ opacity: 0, y: 18 }}
             whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, amount: 0.2 }}
-            transition={{ duration: 0.4, ease: [0.16, 1, 0.3, 1] }}
+            viewport={{ once: true, amount: 0.12 }}
+            transition={{ duration: 0.75, ease: [0.22, 1, 0.36, 1] }}
             className="mb-10 sm:mb-12"
           >
             <p className="text-xs font-semibold tracking-[0.2em] uppercase text-[#FACC15]">
@@ -63,7 +63,13 @@ export const ContactFooterSection = memo(function ContactFooterSection() {
 
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-stretch">
             {/* Left Contact Details */}
-            <div className="lg:col-span-5 rounded-xl border border-white/10 bg-[#14151A] p-7 sm:p-9 flex flex-col justify-between">
+            <m.div
+              initial={{ opacity: 0, y: 20 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, amount: 0.1 }}
+              transition={{ duration: 0.8, ease: [0.22, 1, 0.36, 1] }}
+              className="lg:col-span-5 rounded-xl border border-white/10 bg-[#14151A] p-7 sm:p-9 flex flex-col justify-between"
+            >
               <div className="space-y-6">
                 <div>
                   <div className="text-xs text-zinc-500 uppercase tracking-wider">
@@ -202,11 +208,15 @@ export const ContactFooterSection = memo(function ContactFooterSection() {
                   <span>{t.contact.instagramBtn}</span>
                 </a>
               </div>
-            </div>
+            </m.div>
 
             {/* Right Interactive Google Map */}
-            <div
+            <m.div
               ref={mapWrapperRef}
+              initial={{ opacity: 0, y: 20 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, amount: 0.1 }}
+              transition={{ duration: 0.8, delay: 0.1, ease: [0.22, 1, 0.36, 1] }}
               className="lg:col-span-7 rounded-xl overflow-hidden border border-white/10 bg-[#14151A] min-h-[320px] sm:min-h-[380px] lg:min-h-[480px] flex flex-col"
             >
               <div className="flex flex-wrap items-center justify-between gap-2 px-4 sm:px-5 py-3.5 border-b border-white/10 bg-[#14151A] text-xs">
@@ -241,7 +251,7 @@ export const ContactFooterSection = memo(function ContactFooterSection() {
                   </p>
                 </div>
               )}
-            </div>
+            </m.div>
           </div>
         </div>
       </section>

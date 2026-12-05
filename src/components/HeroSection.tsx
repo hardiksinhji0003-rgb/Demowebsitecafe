@@ -47,9 +47,9 @@ export const HeroSection = memo(function HeroSection() {
         <div className="max-w-3xl">
           {/* Clean unboxed destination metadata */}
           <m.div
-            initial={{ opacity: 0, y: 14 }}
+            initial={{ opacity: 0, y: 16 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.4, ease: [0.16, 1, 0.3, 1] }}
+            transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
             className="flex flex-wrap items-center gap-x-3 gap-y-1.5 text-xs sm:text-sm font-medium text-zinc-300 mb-5"
           >
             <a
@@ -70,9 +70,9 @@ export const HeroSection = memo(function HeroSection() {
 
           {/* Editorial Sports & Hospitality Display Headline */}
           <m.h1
-            initial={{ opacity: 0, y: 18 }}
+            initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.45, delay: 0.06, ease: [0.16, 1, 0.3, 1] }}
+            transition={{ duration: 0.85, delay: 0.08, ease: [0.22, 1, 0.36, 1] }}
             className={`font-display font-extrabold tracking-tight text-[#FAFAFA] text-balance break-words ${
               lang === 'en' ? 'leading-[0.95]' : 'leading-[1.16]'
             }`}
@@ -88,9 +88,9 @@ export const HeroSection = memo(function HeroSection() {
           </m.h1>
 
           <m.p
-            initial={{ opacity: 0, y: 16 }}
+            initial={{ opacity: 0, y: 18 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.45, delay: 0.12, ease: [0.16, 1, 0.3, 1] }}
+            transition={{ duration: 0.8, delay: 0.16, ease: [0.22, 1, 0.36, 1] }}
             className="mt-5 text-base sm:text-xl text-zinc-200 max-w-xl leading-relaxed"
           >
             {t.hero.subheading}
@@ -98,9 +98,9 @@ export const HeroSection = memo(function HeroSection() {
 
           {/* Dual CTA Actions */}
           <m.div
-            initial={{ opacity: 0, y: 14 }}
+            initial={{ opacity: 0, y: 16 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.45, delay: 0.18, ease: [0.16, 1, 0.3, 1] }}
+            transition={{ duration: 0.75, delay: 0.24, ease: [0.22, 1, 0.36, 1] }}
             className="mt-8 flex flex-col sm:flex-row items-stretch sm:items-center gap-3 sm:gap-4"
           >
             <a
@@ -121,9 +121,9 @@ export const HeroSection = memo(function HeroSection() {
 
           {/* Verified Destination Strip below Hero CTA */}
           <m.div
-            initial={{ opacity: 0, y: 14 }}
+            initial={{ opacity: 0, y: 16 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.45, delay: 0.24, ease: [0.16, 1, 0.3, 1] }}
+            transition={{ duration: 0.75, delay: 0.32, ease: [0.22, 1, 0.36, 1] }}
             className="mt-10 sm:mt-12 pt-6 border-t border-white/15 grid grid-cols-2 sm:grid-cols-4 gap-4 sm:gap-6 max-w-3xl"
           >
             <div>

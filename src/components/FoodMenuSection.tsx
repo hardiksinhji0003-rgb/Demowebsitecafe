@@ -136,10 +136,10 @@ export const FoodMenuSection = memo(function FoodMenuSection() {
       <div className="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-10">
         {/* Menu Section Header */}
         <m.div
-          initial={{ opacity: 0, y: 16 }}
+          initial={{ opacity: 0, y: 18 }}
           whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, amount: 0.2 }}
-          transition={{ duration: 0.4, ease: [0.16, 1, 0.3, 1] }}
+          viewport={{ once: true, amount: 0.12 }}
+          transition={{ duration: 0.75, ease: [0.22, 1, 0.36, 1] }}
           className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-10"
         >
           <div className="max-w-3xl">
@@ -221,24 +221,33 @@ export const FoodMenuSection = memo(function FoodMenuSection() {
 
         {/* Category Cards Grid */}
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-          {visibleCategories.map((category) => {
+          {visibleCategories.map((category, idx) => {
             const categoryItems = items.filter((item) => item.category === category.id);
             const catTranslation = t.menu.categories[category.id];
 
             return (
-              <div
+              <m.div
                 key={category.id}
-                className="flex flex-col rounded-xl overflow-hidden border border-white/10 bg-[#14151A] transition-opacity duration-200"
+                initial={{ opacity: 0, y: 18 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true, amount: 0.08 }}
+                transition={{
+                  duration: 0.65,
+                  delay: Math.min((idx % 3) * 0.07, 0.14),
+                  ease: [0.22, 1, 0.36, 1],
+                }}
+                className="h-full"
               >
-                {/* Visual Category Header */}
-                <div className="relative aspect-[16/9] overflow-hidden">
-                  <MediaFrame
-                    src={category.image}
-                    alt={`${catTranslation.label} category visual showcase`}
-                    className="w-full h-full"
-                    sizes="(max-width: 768px) 100vw, (max-width: 1024px) 50vw, 33vw"
-                    imgClassName="transition-transform duration-500 hover:scale-105"
-                  />
+                <div className="h-full flex flex-col rounded-xl overflow-hidden border border-white/10 bg-[#14151A] card-luxury-lift">
+                  {/* Visual Category Header */}
+                  <div className="relative aspect-[16/9] overflow-hidden">
+                    <MediaFrame
+                      src={category.image}
+                      alt={`${catTranslation.label} category visual showcase`}
+                      className="w-full h-full"
+                      sizes="(max-width: 768px) 100vw, (max-width: 1024px) 50vw, 33vw"
+                      imgClassName="transition-transform duration-500 hover:scale-[1.03]"
+                    />
                   <div className="absolute inset-0 bg-gradient-to-t from-[#14151A] via-[#14151A]/45 to-transparent" />
                   <div className="absolute bottom-3 sm:bottom-4 left-4 right-4 sm:left-5 sm:right-5 flex items-baseline justify-between gap-2 sm:gap-3">
                     <h3 className="font-display text-xl sm:text-3xl font-bold text-[#FAFAFA] leading-tight">
@@ -328,7 +337,8 @@ export const FoodMenuSection = memo(function FoodMenuSection() {
                     </a>
                   </div>
                 </div>
-              </div>
+                </div>
+              </m.div>
             );
           })}
         </div>
