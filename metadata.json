@@ -1,0 +1,6 @@
+{
+  "name": "SHIVAYA CAFE & 360° BOXCRICKET",
+  "description": "Experience 360° Box Cricket and great food 24 hours a day at Shivaya Cafe & 360° Box Cricket in Sargasan, Gandhinagar.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
