@@ -9,13 +9,14 @@ import {
   Navigation,
   Phone,
 } from 'lucide-react';
-import { VENUE_INFO } from '../data/venueData';
+import { VENUE_IMAGES, VENUE_INFO } from '../data/venueData';
 import { useLanguage } from '../i18n/LanguageContext';
 
 export const ContactFooterSection = memo(function ContactFooterSection() {
   const { t } = useLanguage();
   const mapWrapperRef = useRef<HTMLDivElement>(null);
   const [mapReady, setMapReady] = useState(false);
+  const [footerLogoFailed, setFooterLogoFailed] = useState(false);
 
   // Defer Google Maps iframe scripts/tiles until user scrolls near Contact
   useEffect(() => {
@@ -66,8 +67,8 @@ export const ContactFooterSection = memo(function ContactFooterSection() {
                   <div className="text-xs text-zinc-500 uppercase tracking-wider">
                     {t.contact.destinationLabel}
                   </div>
-                  <h3 className="mt-1.5 font-display text-2xl font-bold text-[#FAFAFA]">
-                    {VENUE_INFO.brandName}
+                  <h3 className="mt-1.5 font-brand text-lg sm:text-xl font-bold tracking-[0.06em] text-[#FAFAFA] leading-snug">
+                    SHIVAYA CAFE <span className="text-[#D4AF37]">&amp; 360°</span> BOXCRICKET
                   </h3>
                   <p className="mt-1 text-xs text-[#D4AF37]">
                     {t.contact.categoryValue}
@@ -225,13 +226,34 @@ export const ContactFooterSection = memo(function ContactFooterSection() {
       {/* Quiet Editorial Footer */}
       <footer className="bg-[#09090B] border-t border-white/10 py-10 overflow-x-clip">
         <div className="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-10 flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
-          <div className="min-w-0">
-            <div className="font-display text-xl sm:text-2xl font-extrabold tracking-tight text-[#FAFAFA] break-words">
-              {VENUE_INFO.brandName}
+          <div className="flex items-center gap-3.5 min-w-0">
+            {!footerLogoFailed && (
+              <span className="relative w-11 h-11 sm:w-12 sm:h-12 rounded-full overflow-hidden bg-white ring-1 ring-[#D4AF37]/65 shrink-0">
+                <picture className="contents">
+                  <source type="image/avif" srcSet="/assets/opt/image_ddfbb8c9-256w.avif" />
+                  <source type="image/webp" srcSet="/assets/opt/image_ddfbb8c9-256w.webp" />
+                  <img
+                    src={VENUE_IMAGES.brandLogo}
+                    alt="SHIVAYA CAFE official logo"
+                    width={48}
+                    height={48}
+                    loading="lazy"
+                    decoding="async"
+                    referrerPolicy="no-referrer"
+                    onError={() => setFooterLogoFailed(true)}
+                    className="w-full h-full object-cover scale-[1.02]"
+                  />
+                </picture>
+              </span>
+            )}
+            <div className="min-w-0">
+              <div className="font-brand text-base sm:text-lg lg:text-xl font-bold tracking-[0.07em] text-[#FAFAFA] break-words">
+                SHIVAYA CAFE <span className="text-[#D4AF37]">&amp; 360°</span> BOXCRICKET
+              </div>
+              <p className="mt-1 text-xs text-zinc-500">
+                {t.contact.footerTagline}
+              </p>
             </div>
-            <p className="mt-1 text-xs text-zinc-500">
-              {t.contact.footerTagline}
-            </p>
           </div>
 
           <nav

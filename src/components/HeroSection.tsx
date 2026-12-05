@@ -50,9 +50,11 @@ export const HeroSection = memo(function HeroSection() {
             initial={{ opacity: 0, y: 14 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.4, ease: [0.16, 1, 0.3, 1] }}
-            className="flex flex-wrap items-center gap-x-3 gap-y-1 text-xs sm:text-sm font-medium text-zinc-300 mb-5"
+            className="flex flex-wrap items-center gap-x-3 gap-y-1.5 text-xs sm:text-sm font-medium text-zinc-300 mb-5"
           >
-            <span className="text-[#FACC15] font-semibold">{VENUE_INFO.brandName}</span>
+            <span className="font-brand text-xs sm:text-sm md:text-base font-bold tracking-[0.1em] text-[#FACC15]">
+              {VENUE_INFO.brandName}
+            </span>
             <span aria-hidden="true" className="text-zinc-500">·</span>
             <span>{t.hero.locationTag}</span>
             <span aria-hidden="true" className="text-zinc-500">·</span>

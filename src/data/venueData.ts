@@ -20,6 +20,9 @@ export const VENUE_INFO = {
 };
 
 export const VENUE_IMAGES = {
+  // Official Brand Logo (Uploaded)
+  brandLogo: '/assets/aistudio/image_ddfbb8c9.png',
+
   // Real Venue Photography (Uploaded)
   realCricketNightAerial: '/assets/aistudio/image_def71f1f.png',
   realDualTurfAndCafe: '/assets/aistudio/image_822dd735.png',

@@ -2,6 +2,7 @@
 
 @theme {
   --font-display: "Barlow Condensed", "Noto Sans Gujarati", "Noto Sans Devanagari", ui-sans-serif, system-ui, sans-serif;
+  --font-brand: "Cinzel", "Noto Sans Gujarati", "Noto Sans Devanagari", Georgia, serif;
   --font-sans: "Plus Jakarta Sans", "Noto Sans Gujarati", "Noto Sans Devanagari", ui-sans-serif, system-ui, sans-serif;
   --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
 
@@ -123,6 +124,11 @@
 
 .font-display {
   font-family: var(--font-display);
+}
+
+.font-brand {
+  font-family: var(--font-brand);
+  font-variant-numeric: lining-nums;
 }
 
 .font-mono-tabular {

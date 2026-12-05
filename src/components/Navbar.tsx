@@ -1,7 +1,7 @@
 import { memo, useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { AnimatePresence, m, useScroll } from 'motion/react';
 import { ArrowUpRight, Check, ChevronDown, Globe, Menu, Phone, X } from 'lucide-react';
-import { VENUE_INFO } from '../data/venueData';
+import { VENUE_IMAGES, VENUE_INFO } from '../data/venueData';
 import { useLanguage } from '../i18n/LanguageContext';
 import { LANGUAGE_OPTIONS, type LanguageCode } from '../i18n/translations';
 
@@ -10,6 +10,7 @@ export const Navbar = memo(function Navbar() {
   const [scrolled, setScrolled] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
   const [langMenuOpen, setLangMenuOpen] = useState(false);
+  const [logoFailed, setLogoFailed] = useState(false);
   const [activeId, setActiveId] = useState<string>('home');
   const langDropdownRef = useRef<HTMLDivElement>(null);
   const { scrollYProgress } = useScroll();
@@ -125,43 +126,52 @@ export const Navbar = memo(function Navbar() {
       />
 
       <div className="w-full max-w-[1440px] mx-auto px-3 sm:px-6 lg:px-8 xl:px-10 h-16 lg:h-[72px] flex items-center justify-between gap-2 sm:gap-4 xl:gap-6">
-        {/* Zone 1: Bespoke Monogram Emblem + Single-line Wordmark */}
+        {/* Zone 1: Official Circular Brand Logo + Single-line Wordmark */}
         <a
           href="#home"
           onClick={() => handleLinkClick('home')}
           className="group inline-flex items-center gap-2 sm:gap-2.5 whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#FACC15]"
         >
-          <svg
-            width="28"
-            height="28"
-            viewBox="0 0 28 28"
-            fill="none"
-            aria-hidden="true"
-            className="w-6 h-6 sm:w-7 sm:h-7 shrink-0 transition-transform duration-200 group-hover:scale-105"
-          >
-            <polygon
-              points="14,1.5 23,5.2 26.5,14 23,22.8 14,26.5 5,22.8 1.5,14 5,5.2"
-              stroke="#D4AF37"
-              strokeWidth="1.4"
-              fill="#14151A"
-            />
-            <circle cx="14" cy="14" r="7.5" stroke="#FACC15" strokeWidth="1.2" strokeOpacity="0.65" />
-            <path
-              d="M11 10.5L17 10.5M14 7.5V20.5M11.5 17.5L16.5 17.5"
-              stroke="#FACC15"
-              strokeWidth="1.6"
-              strokeLinecap="round"
-            />
-          </svg>
-          <span className="font-display text-xl sm:text-2xl lg:text-[26px] font-extrabold tracking-[0.06em] text-[#FAFAFA] group-hover:text-[#FACC15] transition-colors duration-150">
-            {VENUE_INFO.shortBrand}
+          {logoFailed ? (
+            <span
+              aria-hidden="true"
+              className="w-9 h-9 sm:w-10 sm:h-10 rounded-full bg-[#14151A] border border-[#D4AF37]/70 flex items-center justify-center font-display text-sm font-extrabold text-[#FACC15] shrink-0"
+            >
+              S
+            </span>
+          ) : (
+            <span className="relative w-9 h-9 sm:w-10 sm:h-10 rounded-full overflow-hidden bg-white ring-1 ring-[#D4AF37]/75 shadow-[0_0_18px_rgba(212,175,55,0.2)] shrink-0 transition-transform duration-200 group-hover:scale-105">
+              <picture className="contents">
+                <source type="image/avif" srcSet="/assets/opt/image_ddfbb8c9-256w.avif" />
+                <source type="image/webp" srcSet="/assets/opt/image_ddfbb8c9-256w.webp" />
+                <img
+                  src={VENUE_IMAGES.brandLogo}
+                  alt="SHIVAYA CAFE official logo"
+                  width={40}
+                  height={40}
+                  decoding="sync"
+                  fetchPriority="high"
+                  referrerPolicy="no-referrer"
+                  onError={() => setLogoFailed(true)}
+                  className="w-full h-full object-cover scale-[1.02]"
+                />
+              </picture>
+            </span>
+          )}
+          <span className="font-brand text-sm min-[480px]:text-[13.5px] md:text-sm xl:text-[13px] 2xl:text-[16px] font-bold tracking-[0.07em] text-[#FAFAFA] group-hover:text-[#FACC15] transition-colors duration-150">
+            SHIVAYA
+            <span className="hidden min-[480px]:inline"> CAFE</span>
+            <span className="hidden md:inline">
+              {' '}
+              <span className="text-[#D4AF37]">&amp; 360°</span> BOXCRICKET
+            </span>
           </span>
         </a>
 
         {/* Zone 2: Sculpted Single-line Navigation Rail (visible at xl to prevent tablet/localized crowding) */}
         <nav
           aria-label="Primary navigation"
-          className="hidden xl:flex items-center gap-0.5 2xl:gap-1 px-1.5 py-1 rounded-lg bg-[#121318]/90 border border-white/[0.08] min-w-0"
+          className="hidden xl:flex items-center gap-0.5 2xl:gap-1 px-1 py-1 rounded-lg bg-[#121318]/90 border border-white/[0.08] min-w-0"
         >
           {navLinks.map((item) => {
             const isActive = activeId === item.id;
@@ -170,7 +180,7 @@ export const Navbar = memo(function Navbar() {
                 key={item.href}
                 href={item.href}
                 onClick={() => handleLinkClick(item.id)}
-                className={`relative px-2.5 2xl:px-3.5 py-1.5 text-[12px] 2xl:text-[13px] font-medium rounded-md transition-colors duration-150 whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#FACC15] ${
+                className={`relative px-1.5 2xl:px-3 py-1.5 text-[11.5px] 2xl:text-[13px] font-medium rounded-md transition-colors duration-150 whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#FACC15] ${
                   isActive ? 'text-[#FAFAFA]' : 'text-zinc-400 hover:text-[#FAFAFA]'
                 }`}
               >
@@ -298,6 +308,9 @@ export const Navbar = memo(function Navbar() {
             transition={{ duration: 0.16, ease: [0.16, 1, 0.3, 1] }}
             className="xl:hidden bg-[#09090B]/98 backdrop-blur-md border-b border-white/12 px-3 sm:px-6 pb-6 pt-3 max-h-[calc(100dvh-68px)] overflow-y-auto overscroll-contain"
           >
+            <div className="mb-3 pb-2.5 border-b border-white/10 font-brand text-xs sm:text-sm font-bold tracking-[0.08em] text-[#FAFAFA] md:hidden">
+              SHIVAYA CAFE <span className="text-[#D4AF37]">&amp; 360°</span> BOXCRICKET
+            </div>
             <nav aria-label="Mobile navigation" className="grid grid-cols-1 min-[360px]:grid-cols-2 md:grid-cols-4 gap-2">
               {navLinks.map((item) => {
                 const isActive = activeId === item.id;
