@@ -1,8 +1,8 @@
 @import "tailwindcss";
 
 @theme {
-  --font-display: "Barlow Condensed", ui-sans-serif, system-ui, sans-serif;
-  --font-sans: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Barlow Condensed", "Noto Sans Gujarati", "Noto Sans Devanagari", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: "Plus Jakarta Sans", "Noto Sans Gujarati", "Noto Sans Devanagari", ui-sans-serif, system-ui, sans-serif;
   --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
 
   --color-midnight: #09090B;
@@ -18,14 +18,40 @@
   html {
     background-color: #09090B;
     color: #FAFAFA;
+    color-scheme: dark;
     font-family: var(--font-sans);
     scroll-behavior: smooth;
+    scroll-padding-top: 76px;
+    width: 100%;
+    max-width: 100%;
+    overflow-x: clip;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
+    -webkit-tap-highlight-color: transparent;
   }
 
-  body {
-    overflow-x: hidden;
+  body,
+  #root {
+    background-color: #09090B;
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+    margin: 0;
+    overflow-x: clip;
+    touch-action: pan-y;
+    overscroll-behavior-x: none;
+  }
+
+  /* Optical line-height & tracking safety for Indic Unicode scripts */
+  html[lang="gu"] .font-display,
+  html[lang="hi"] .font-display {
+    letter-spacing: 0.01em;
+    line-height: 1.15;
+  }
+
+  html[lang="gu"] body,
+  html[lang="hi"] body {
+    line-height: 1.65;
   }
 
   /* Respect user motion preferences */
@@ -40,7 +66,59 @@
       animation-iteration-count: 1 !important;
       transition-duration: 0.01ms !important;
     }
+    .animate-float-hero,
+    .animate-float-card,
+    .animate-float-card-alt {
+      animation: none !important;
+      transform: none !important;
+    }
   }
+}
+
+/* Continuous GPU-accelerated vertical floating keyframes (10-14px) */
+@keyframes shivaya-float-10 {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0) scale(1.06);
+  }
+  50% {
+    transform: translate3d(0, -10px, 0) scale(1.06);
+  }
+}
+
+@keyframes shivaya-float-12 {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0) scale(1.05);
+  }
+  50% {
+    transform: translate3d(0, -12px, 0) scale(1.05);
+  }
+}
+
+@keyframes shivaya-float-14 {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0) scale(1.05);
+  }
+  50% {
+    transform: translate3d(0, -14px, 0) scale(1.05);
+  }
+}
+
+.animate-float-hero {
+  animation: shivaya-float-10 4.8s ease-in-out infinite;
+  will-change: transform;
+}
+
+.animate-float-card {
+  animation: shivaya-float-12 4s ease-in-out infinite;
+  will-change: transform;
+}
+
+.animate-float-card-alt {
+  animation: shivaya-float-14 4.6s ease-in-out infinite;
+  will-change: transform;
 }
 
 .font-display {
@@ -67,4 +145,10 @@
 /* Subtle 3D perspective utility */
 .perspective-1000 {
   perspective: 1000px;
+}
+
+/* Skip off-screen layout & rasterization cost while keeping anchors instantly reachable */
+.section-cv {
+  content-visibility: auto;
+  contain-intrinsic-size: 1px 780px;
 }
