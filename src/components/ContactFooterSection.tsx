@@ -3,6 +3,7 @@ import { m } from 'motion/react';
 import {
   Clock,
   ExternalLink,
+  Globe,
   Instagram,
   MapPin,
   MessageCircle,
@@ -11,6 +12,7 @@ import {
 } from 'lucide-react';
 import { VENUE_IMAGES, VENUE_INFO } from '../data/venueData';
 import { useLanguage } from '../i18n/LanguageContext';
+import { SectionDivider } from './SectionDivider';
 
 export const ContactFooterSection = memo(function ContactFooterSection() {
   const { t } = useLanguage();
@@ -41,7 +43,7 @@ export const ContactFooterSection = memo(function ContactFooterSection() {
     <>
       <section
         id="contact"
-        className="py-16 sm:py-20 lg:py-28 bg-[#0D0E12] border-t border-white/10 overflow-x-clip"
+        className="py-16 sm:py-20 lg:py-28 bg-[#0D0E12] overflow-x-clip"
       >
         <div className="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-10">
           <m.div
@@ -137,6 +139,27 @@ export const ContactFooterSection = memo(function ContactFooterSection() {
                     </a>
                   </div>
                 </div>
+
+                <div className="flex items-start gap-3.5">
+                  <Globe
+                    className="w-5 h-5 text-[#FACC15] shrink-0 mt-0.5"
+                    aria-hidden="true"
+                  />
+                  <div>
+                    <div className="text-xs text-zinc-500">
+                      {t.contact.googleProfile}
+                    </div>
+                    <a
+                      href={VENUE_INFO.googleProfileUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="mt-1 inline-flex items-center gap-1.5 text-sm font-medium text-zinc-200 hover:text-[#FACC15] transition-colors"
+                    >
+                      <span>{VENUE_INFO.brandName}</span>
+                      <ExternalLink className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
+                    </a>
+                  </div>
+                </div>
               </div>
 
               {/* Action Buttons */}
@@ -223,8 +246,10 @@ export const ContactFooterSection = memo(function ContactFooterSection() {
         </div>
       </section>
 
+      <SectionDivider variant="monolith-rule" fromColor="#0D0E12" toColor="#09090B" />
+
       {/* Quiet Editorial Footer */}
-      <footer className="bg-[#09090B] border-t border-white/10 py-10 overflow-x-clip">
+      <footer className="bg-[#09090B] py-10 overflow-x-clip">
         <div className="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-10 flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
           <div className="flex items-center gap-3.5 min-w-0">
             {!footerLogoFailed && (

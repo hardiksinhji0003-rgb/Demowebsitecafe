@@ -79,7 +79,7 @@ export const BoxCricketSection = memo(function BoxCricketSection() {
   return (
     <section
       id="box-cricket"
-      className="py-16 sm:py-20 lg:py-28 bg-[#0B0C10] border-t border-white/10 bg-architectural-grid overflow-x-clip"
+      className="py-16 sm:py-20 lg:py-28 bg-[#0B0C10] bg-architectural-grid overflow-x-clip"
     >
       <div className="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-10">
         {/* Section Heading */}

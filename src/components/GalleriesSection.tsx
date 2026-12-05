@@ -53,7 +53,7 @@ export const GalleriesSection = memo(function GalleriesSection() {
   return (
     <section
       id="cafe"
-      className="py-16 sm:py-20 lg:py-28 bg-[#0D0E12] border-t border-white/10 overflow-x-clip"
+      className="py-16 sm:py-20 lg:py-28 bg-[#0D0E12] overflow-x-clip"
     >
       <div className="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-10">
         {/* Cafe Dining Atmosphere Spotlight */}

@@ -1,6 +1,6 @@
 import { memo, useRef } from 'react';
 import { m, useScroll, useTransform } from 'motion/react';
-import { ArrowRight, MapPin } from 'lucide-react';
+import { ArrowRight, ExternalLink, MapPin } from 'lucide-react';
 import { VENUE_IMAGES, VENUE_INFO } from '../data/venueData';
 import { MediaFrame } from './MediaFrame';
 import { useLanguage } from '../i18n/LanguageContext';
@@ -52,9 +52,16 @@ export const HeroSection = memo(function HeroSection() {
             transition={{ duration: 0.4, ease: [0.16, 1, 0.3, 1] }}
             className="flex flex-wrap items-center gap-x-3 gap-y-1.5 text-xs sm:text-sm font-medium text-zinc-300 mb-5"
           >
-            <span className="font-brand text-xs sm:text-sm md:text-base font-bold tracking-[0.1em] text-[#FACC15]">
-              {VENUE_INFO.brandName}
-            </span>
+            <a
+              href={VENUE_INFO.googleProfileUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label={`${VENUE_INFO.brandName} · ${t.hero.googleProfile}`}
+              className="group inline-flex items-center gap-1.5 font-brand text-xs sm:text-sm md:text-base font-bold tracking-[0.1em] text-[#FACC15] hover:text-[#FAFAFA] transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#FACC15]"
+            >
+              <span>{VENUE_INFO.brandName}</span>
+              <ExternalLink className="w-3.5 h-3.5 text-[#D4AF37] group-hover:text-[#FACC15] shrink-0" aria-hidden="true" />
+            </a>
             <span aria-hidden="true" className="text-zinc-500">·</span>
             <span>{t.hero.locationTag}</span>
             <span aria-hidden="true" className="text-zinc-500">·</span>
@@ -121,15 +128,32 @@ export const HeroSection = memo(function HeroSection() {
           >
             <div>
               <div className="text-xs text-zinc-400">{t.hero.statRating}</div>
-              <div className="mt-1 font-mono-tabular text-lg font-semibold text-[#FAFAFA]">
-                {VENUE_INFO.googleRating} / {VENUE_INFO.googleRatingMax}
-              </div>
+              <a
+                href={VENUE_INFO.googleProfileUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="mt-1 inline-flex items-center gap-1.5 font-mono-tabular text-lg font-semibold text-[#FAFAFA] hover:text-[#FACC15] transition-colors"
+              >
+                <span>
+                  {VENUE_INFO.googleRating} / {VENUE_INFO.googleRatingMax}
+                </span>
+                <ExternalLink className="w-3.5 h-3.5 text-[#D4AF37] shrink-0" aria-hidden="true" />
+              </a>
             </div>
             <div>
               <div className="text-xs text-zinc-400">{t.hero.statReviews}</div>
-              <div className="mt-1 font-mono-tabular text-lg font-semibold text-[#FAFAFA]">
-                {VENUE_INFO.googleReviewCount}
-              </div>
+              <a
+                href={VENUE_INFO.googleProfileUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="mt-1 inline-flex items-center gap-1.5 text-sm sm:text-base font-semibold text-[#FAFAFA] hover:text-[#FACC15] transition-colors"
+              >
+                <span className="font-mono-tabular text-lg">{VENUE_INFO.googleReviewCount}</span>
+                <span className="text-zinc-500" aria-hidden="true">·</span>
+                <span className="text-xs font-medium text-[#D4AF37] underline-offset-4 hover:underline">
+                  {t.hero.googleProfile}
+                </span>
+              </a>
             </div>
             <div>
               <div className="text-xs text-zinc-400">{t.hero.statAvailability}</div>

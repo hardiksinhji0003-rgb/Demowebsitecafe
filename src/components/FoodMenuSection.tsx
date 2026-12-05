@@ -132,7 +132,7 @@ export const FoodMenuSection = memo(function FoodMenuSection() {
   }, []);
 
   return (
-    <section id="menu" className="py-16 sm:py-20 lg:py-28 bg-[#09090B] border-t border-white/10 overflow-x-clip">
+    <section id="menu" className="py-16 sm:py-20 lg:py-28 bg-[#09090B] overflow-x-clip">
       <div className="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-10">
         {/* Menu Section Header */}
         <m.div

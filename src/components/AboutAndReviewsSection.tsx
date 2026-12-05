@@ -9,7 +9,7 @@ export const AboutSection = memo(function AboutSection() {
   const { t } = useLanguage();
 
   return (
-    <section id="about" className="py-16 sm:py-20 lg:py-28 bg-[#09090B] border-t border-white/10 overflow-x-clip">
+    <section id="about" className="py-16 sm:py-20 lg:py-28 bg-[#09090B] overflow-x-clip">
       <div className="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-10">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 sm:gap-10 lg:gap-12 items-stretch">
           {/* Left Split: Dual Photography Grid */}
@@ -116,7 +116,7 @@ export const ReviewsSection = memo(function ReviewsSection() {
   return (
     <section
       id="reviews"
-      className="py-16 sm:py-20 lg:py-28 bg-[#09090B] border-t border-white/10 overflow-x-clip"
+      className="py-16 sm:py-20 lg:py-28 bg-[#09090B] overflow-x-clip"
     >
       <div className="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-10">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-stretch">
@@ -169,7 +169,7 @@ export const ReviewsSection = memo(function ReviewsSection() {
 
             <div className="mt-8">
               <a
-                href={VENUE_INFO.googleMapsUrl}
+                href={VENUE_INFO.googleProfileUrl}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="inline-flex items-center justify-center gap-2 px-5 sm:px-6 py-3.5 text-xs font-bold uppercase tracking-wider bg-[#FACC15] text-[#09090B] rounded-md hover:bg-[#EAB308] transition-colors sm:whitespace-nowrap text-center w-full sm:w-auto max-w-full min-h-[46px]"

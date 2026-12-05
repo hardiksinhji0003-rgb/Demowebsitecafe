@@ -45,6 +45,7 @@ export interface SiteTranslations {
     statAvailability: string;
     statLocation: string;
     sargasan: string;
+    googleProfile: string;
   };
   dual: {
     kicker: string;
@@ -206,6 +207,7 @@ export interface SiteTranslations {
     instagramBtn: string;
     mapHeaderText: string;
     openMapsApp: string;
+    googleProfile: string;
     footerTagline: string;
   };
 }
@@ -241,6 +243,7 @@ export const TRANSLATIONS: Record<LanguageCode, SiteTranslations> = {
       statAvailability: 'Availability',
       statLocation: 'Location',
       sargasan: 'Sargasan',
+      googleProfile: 'Google Profile',
     },
     dual: {
       kicker: 'Two Experiences · One Destination',
@@ -538,6 +541,7 @@ export const TRANSLATIONS: Record<LanguageCode, SiteTranslations> = {
       instagramBtn: 'Instagram',
       mapHeaderText: 'Tarapur Service Road · Sargasan, Gandhinagar',
       openMapsApp: 'Open Maps App',
+      googleProfile: 'Google Profile',
       footerTagline: 'Cafe & Cricket Ground · Open 24 Hours · Sargasan, Gandhinagar, Gujarat 382421',
     },
   },
@@ -572,6 +576,7 @@ export const TRANSLATIONS: Record<LanguageCode, SiteTranslations> = {
       statAvailability: 'સમય',
       statLocation: 'સ્થળ',
       sargasan: 'સરગાસણ',
+      googleProfile: 'Google પ્રોફાઇલ',
     },
     dual: {
       kicker: 'બે અનુભવ · એક જ સ્થળ',
@@ -869,6 +874,7 @@ export const TRANSLATIONS: Record<LanguageCode, SiteTranslations> = {
       instagramBtn: 'ઇન્સ્ટાગ્રામ',
       mapHeaderText: 'તારાપુર સર્વિસ રોડ · સરગાસણ, ગાંધીનગર',
       openMapsApp: 'મેપ્સ એપ ખોલો',
+      googleProfile: 'Google પ્રોફાઇલ',
       footerTagline: 'કાફે અને ક્રિકેટ ગ્રાઉન્ડ · ૨૪ કલાક ખુલ્લું · સરગાસણ, ગાંધીનગર, ગુજરાત 382421',
     },
   },
@@ -903,6 +909,7 @@ export const TRANSLATIONS: Record<LanguageCode, SiteTranslations> = {
       statAvailability: 'उपलब्धता',
       statLocation: 'स्थान',
       sargasan: 'सरगासन',
+      googleProfile: 'Google प्रोफ़ाइल',
     },
     dual: {
       kicker: 'दो अनुभव · एक मंज़िल',
@@ -1200,6 +1207,7 @@ export const TRANSLATIONS: Record<LanguageCode, SiteTranslations> = {
       instagramBtn: 'इंस्टाग्राम',
       mapHeaderText: 'तारापुर सर्विस रोड · सरगासन, गांधीनगर',
       openMapsApp: 'मैप्स ऐप खोलें',
+      googleProfile: 'Google प्रोफ़ाइल',
       footerTagline: 'कैफे और क्रिकेट ग्राउंड · 24 घंटे खुला · सरगासन, गांधीनगर, गुजरात 382421',
     },
   },

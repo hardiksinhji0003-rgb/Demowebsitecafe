@@ -13,6 +13,7 @@ export const VENUE_INFO = {
   hours: 'Open 24 Hours',
   services: ['Dine-in', 'Takeaway', 'Delivery', '360° Box Cricket'] as const,
   googleMapsUrl: 'https://maps.app.goo.gl/ieg6EBLYjjTsMfbK8',
+  googleProfileUrl: 'https://share.google/zgQL8kuX9n53qUYao',
   googleMapsEmbedUrl:
     'https://maps.google.com/maps?q=Shivaya+Cafe+%26+360+Box+Cricket,+Tarapur+Service+Road,+Sargasan,+Gandhinagar,+Gujarat+382421&t=&z=15&ie=UTF8&iwloc=&output=embed',
   instagramUrl: 'https://www.instagram.com/shivayacafexbox360/',
